@@ -111,15 +111,19 @@ The files this skill keeps: `AGENDA.md` at the project root is the source of tru
 
 Several steps end in a question with a fixed set of answers: a priority, a type, which of two records is right, whether proposed wording is approved. Offer those as selectable options with the question tool where the surface has one, recommendation first, and in plain text where it does not.
 
-## The hooks
+## The guard
 
-The plugin registers three hooks:
+This plugin ships no hooks. The guard is a set of three hook entries in the user's own Claude Code settings, which setup offers to add and the user may decline. Each runs `gate_hook.py`, the hook tool written at setup. `setup-check` says whether the guard is installed.
 
-- **Session start**: in a project with an `AGENDA.md`, reports each item's gate, a missing `PLAN.md` or `DECISIONS.md`, and the session-lock file path. Read it before working.
+With the guard installed:
+
+- **Session start**: in a project with an `AGENDA.md`, a note reports each item's gate, a missing `PLAN.md` or `DECISIONS.md`, and the session-lock file path. Read it before working.
 - **Before an edit**: when a work file is about to change and no item is at Execute or Maintain (or a plan file and none has reached Plan), the user is asked to allow it. That prompt is theirs to answer, not something to route around: do not retry the same write through the shell.
-- **After `AGENDA.md` changes**: checks the gate names and flags hand edits.
+- **After `AGENDA.md` changes**: the gate names are checked and hand edits flagged.
 
-The hooks are a backstop, not the discipline. They see files, not items: once any one item is at Execute, they allow every work file in the project, so keeping a build to its own item and its own plan is still on you. They do not see writes made through shell commands.
+The guard is a backstop, not the discipline. It sees files, not items: once any one item is at Execute, it allows every work file in the project, so keeping a build to its own item and its own plan is still on you. It does not see writes made through shell commands.
+
+Without the guard, nothing briefs you and nothing stops an edit, so the discipline rests on you alone. At the start of work in a project with an `AGENDA.md`, and when no session-start note about gates arrived, run `status` yourself before touching a file, and check the item's gate against the two bright lines before every edit.
 
 ## Boundaries
 

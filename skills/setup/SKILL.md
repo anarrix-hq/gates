@@ -1,6 +1,6 @@
 ---
 name: setup
-description: First-run setup for the gates plugin, and later changes to it, including writing the gate tools on the user's machine. Use when the user asks to set up gates, get started, make or connect a GitHub project board, choose or move the vault folder, change their item types, or check whether setup is complete. Also use when the session-start note says gate setup is incomplete, or a gate command reports that no vault folder has been chosen or that the board cannot be read. Checks for Python and the GitHub CLI, then walks the user through each step.
+description: First-run setup for the gates plugin, and later changes to it, including writing the gate tools on the user's machine. Use when the user asks to set up gates, get started, make or connect a GitHub project board, choose or move the vault folder, change their item types, or check whether setup is complete. Also use when the session-start note says gate setup is incomplete, or a gate command reports that no vault folder has been chosen or that the board cannot be read. Checks for Python and the GitHub CLI, offers to install the optional guard in the user's own settings, then walks the user through each step.
 ---
 
 # Setting up gates
@@ -11,7 +11,7 @@ All commands are `python ~/.claude/gate/gate.py <command>`, shortened below to `
 
 ## 0. Build the tools
 
-This plugin ships no program. The script and the hook it relies on are written on the user's machine, once, by you. Do this step first if `~/.claude/gate/gate.py` or `~/.claude/gate/gate_hook.py` does not exist, or if `gate.py --spec-version` prints a lower number than the one at the top of `references/tools-spec.md`.
+This plugin ships no program. The script and the hook tool are written on the user's machine, once, by you. Do this step first if `~/.claude/gate/gate.py` or `~/.claude/gate/gate_hook.py` does not exist, or if `gate.py --spec-version` prints a lower number than the one at the top of `references/tools-spec.md`.
 
 1. Check that Python 3.8 or later is installed. If not, the user installs it from python.org or their package manager; stop until they have.
 2. Tell the user what is about to happen: you will write two Python files into `~/.claude/gate/`, that they use only Python's standard library, that the only outside program they call is GitHub's `gh` and only for the board, and that you will test them in a temporary folder before anything of theirs is touched. Wait for their yes.
@@ -19,24 +19,13 @@ This plugin ships no program. The script and the hook it relies on are written o
 4. Run every test listed at the end of that page, in a temporary folder with a temporary settings file. Fix and re-run until all pass. Do not skip a test, and do not call GitHub from a test.
 5. Report to the user: where the files are, how long each is, that the tests passed (or exactly which did not), and that they are welcome to read the files. Offer a short walk-through if they want one.
 
-If the user declines, stop. Without the tools the plugin's skills cannot keep the record, and the hooks stay silent.
+If the user declines, stop. Without the tools the plugin's skills cannot keep the record.
 
 Rebuilding later replaces both files. Before replacing, copy the old ones beside them with the date in the name.
 
 ## 1. See where things stand
 
 Run `setup-check`. It only reads. Each line is `ok`, `optional`, `TODO` or `FIX`. Tell the user in plain words what is ready and what is not, then work through the rest of this page for whatever is not.
-
-## Git Bash, on Windows only
-
-The plugin's hooks are what ask the user before a file changes ahead of its gate. On Windows they run in Git Bash. `setup-check` says whether it is installed. If it is not:
-
-1. Tell the user what is missing and what it means: until Git Bash is installed the hooks do not run, so nothing stops an out-of-bounds edit. Everything else works.
-2. Say what installing it does: it adds Git for Windows, a free program of about 300 MB that includes Git Bash. Ask for their yes.
-3. On their yes, give them this to run, since an installer may ask for administrator approval that only they can give: `winget install Git.Git`. If `winget` is not available, they download the installer from https://git-scm.com/download/win and accept its defaults.
-4. They restart Claude Code. Run `setup-check` again and confirm Git Bash is found.
-
-If they decline, carry on with setup and tell them once that the hooks are off until it is installed. macOS and Linux need nothing here.
 
 ## 2. Choose the vault folder
 
@@ -124,17 +113,47 @@ This creates `AGENDA.md`, `PLAN.md` and `DECISIONS.md` at the project root where
 
 If the user also has work that belongs to no folder, ask which folder should hold its agenda, then run `gate.py setup --general "<folder>"` and `gate.py init --project "<folder>"`.
 
-## 8. Confirm
+## 8. Offer the guard
+
+The plugin itself ships no hooks. The guard is three entries in the user's own Claude Code settings file, `~/.claude/settings.json`, each running the hook tool written in step 0. It is what briefs each session on the gates and asks the user before a file changes ahead of its gate. It is optional: without it everything else works, and the discipline rests on Claude following the `gate` skill.
+
+1. Explain that in two or three sentences and ask whether they want it. If they decline, tell them once that nothing will stop an out-of-bounds edit, and go on to step 9.
+2. Work out the command for this machine: the Python command that worked in step 0, then the full path of the hook file in double quotes, with forward slashes, for example `python "C:/Users/name/.claude/gate/gate_hook.py"`. Write the real path, not `~` or a variable, so it runs the same in any shell.
+3. Show the user exactly what will be added, with their command filled in:
+
+```json
+{
+  "hooks": {
+    "SessionStart": [
+      {"hooks": [{"type": "command", "command": "<command>", "timeout": 15}]}
+    ],
+    "PreToolUse": [
+      {"matcher": "Edit|Write|NotebookEdit", "hooks": [{"type": "command", "command": "<command>", "timeout": 15}]}
+    ],
+    "PostToolUse": [
+      {"matcher": "Edit|Write", "hooks": [{"type": "command", "command": "<command>", "timeout": 15}]}
+    ]
+  }
+}
+```
+
+4. On their yes: copy `~/.claude/settings.json` beside itself with the date in the name, then add those three entries to it. Keep everything already in the file, including other hooks under the same three events; add to the lists, never replace them. If an entry running `gate_hook.py` is already there, leave it and add nothing twice. If the file does not exist, create it with just this content. Read the file back and confirm it is still valid JSON.
+5. Tell them where the backup is, and that the guard takes effect in new sessions.
+
+To remove the guard later, delete the entries whose command names `gate_hook.py` from that file, after a backup, and say so.
+
+## 9. Confirm
 
 Run `setup-check` once more; it should end with "Setup is complete." Then tell the user:
 
-- The hooks take effect in new sessions, not the current one. Until the tools exist they do nothing.
-- In a project with an `AGENDA.md`, they will be asked before a work file changes when no item is at Execute or Maintain. That is the discipline working, not an error.
+- Whether the guard is installed. If it is, it takes effect in new sessions, not the current one.
+- With the guard, in a project with an `AGENDA.md`, they will be asked before a work file changes when no item is at Execute or Maintain. That is the discipline working, not an error.
 - How to open their first item: tell you what it is, and it starts at Explore.
 
 ## Changing things later
 
 - Move the vault: move the folder, then `gate.py setup --vault "<new folder>"`.
+- Add or remove the guard: step 8 above.
 - Stop using the board: `gate.py setup --no-board`. Nothing on GitHub is deleted; the markdown carries on.
 - Point at a different board or repository: `gate.py boards` to see the choices, then `gate.py setup --owner <owner> --board-project <number> --repo <repository>`, then `setup-check`. Nothing is moved between boards. Run `gate.py board-check --all` afterwards: it lists linked items that are not on the new board, and the user decides which to add there.
 - The board was renamed on GitHub: `setup-check` notes it; `gate.py setup --board-title "<new name>"` updates the saved name.

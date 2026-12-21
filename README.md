@@ -39,14 +39,12 @@ Six skills, each loaded only when it is needed:
 | `lock-review` | Audit the decisions ledger, with flags for stale or contradicted entries |
 | `project-review` | A read-only summary of everything you are tracking and what needs you |
 
-And three hooks: a note of each item's gate at session start; a prompt before a work file changes ahead of its gate; a check after `AGENDA.md` is edited. In a folder with no `AGENDA.md` they do nothing.
+The plugin ships no hooks. See "The guard" below.
 
 ## Requirements
 
 - Python 3.8 or later, as `python3` or `python`. Standard library only.
-- On Windows, Git for Windows (Git Bash), which the hooks run in. Setup checks for it and walks you through installing it if it is missing.
 - A Claude model capable of writing and testing roughly 1,500 lines of Python at setup. See "No shipped code" below.
-- On Windows, Git Bash or PowerShell 7, for the hooks.
 - Optional, for the board: the [GitHub CLI](https://cli.github.com) (`gh`), signed in, with the `project` permission.
 
 ## Setup
@@ -60,6 +58,17 @@ To see the state of setup at any time, ask for a setup check. Settings are kept 
 This plugin contains no program. It contains a description of two small Python tools, and on first setup Claude writes them on your machine, in `~/.claude/gate/`, tests them in a temporary folder, and shows you what it made. They use only Python's standard library, and the only outside program they call is `gh`, for the optional board.
 
 What this means for you: setup takes longer the first time, the code on your machine is yours to read and is not identical to anyone else's, and its correctness rests on the tests in the description passing. If something misbehaves, ask Claude to rebuild the tools.
+
+## The guard
+
+What stops a build starting ahead of its gate is a set of three hooks: a note of each item's gate at session start, a prompt before a work file changes ahead of its gate, and a check after `AGENDA.md` is edited. This plugin does not ship or register them. Instead, setup offers to add them to your own Claude Code settings file, `~/.claude/settings.json`:
+
+- It is optional, and asked as its own step. Decline and everything else works; the discipline then rests on Claude following the skill.
+- Before anything is written you are shown the exact three entries. Each runs one command: Python, on the hook tool Claude wrote in `~/.claude/gate/`.
+- Your settings file is backed up first, and nothing already in it is changed.
+- In a folder with no `AGENDA.md` the hooks do nothing. To remove them, ask Claude to remove the guard, or delete the entries that name `gate_hook.py`.
+
+The [gate](https://github.com/anarrix-hq/gate) edition ships its hooks and scripts inside the plugin instead.
 
 ## Privacy
 
