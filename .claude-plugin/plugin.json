@@ -1,6 +1,6 @@
 {
   "name": "gates",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "A gate discipline for your projects: every item sits at one gate (Explore, Discuss, Capture, Plan, Execute, Maintain; Park, Retire, Close) that says what work is in bounds. Tracked in markdown, with a decisions ledger and an optional GitHub project board kept in step. This edition ships no program: Claude writes its two small tools on your machine at setup.",
   "keywords": [
     "planning",
@@ -13,5 +13,11 @@
   "author": {
     "name": "Anarrix"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "homepage": "https://anarrix.com",
+  "repository": "https://github.com/anarrix-hq/gates",
+  "supportUrl": "https://github.com/anarrix-hq/gates/issues",
+  "documentationUrl": "https://github.com/anarrix-hq/gates#readme",
+  "privacyPolicyUrl": "https://anarrix.com/privacy/",
+  "termsOfServiceUrl": "https://anarrix.com/terms/"
 }
