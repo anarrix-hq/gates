@@ -144,7 +144,7 @@ Append-only. One row per gate change, oldest first.
 |---|---|---|---|---|
 ```
 
-A new item's first row has `-` in From and the note `opened`, or `baseline at registration` for items that existed when the project was registered. A warned skip ends its note with `warned: Skips Plan` and/or `warned: Skips Execute`. A legacy gate is written with its old name and a marker, such as `Done (legacy)`.
+A new item's first row has `-` in From and the note `opened`, or `baseline at registration` for items that existed when the project was registered. A warned skip ends its note with `warned:` and the names of the warnings given, as described under `move`. A legacy gate is written with its old name and a marker, such as `Done (legacy)`.
 
 **`Log.md`**: append-only, created at the first entry.
 
@@ -242,7 +242,7 @@ Exit codes, which the skills rely on:
 
 Order of work in any command that writes: validate everything first; then write the markdown (agenda row, gate record, index, ledger); then the board. A board failure never undoes the markdown.
 
-Order of checks in `add` and `move`, each stopping the command before anything is written: usage and data errors (unknown gate, item, type or priority; same gate) exit 1; then skip warnings exit 3 unless `--ack-skip` was passed; then missing inputs exit 5, all listed together.
+Order of checks in `add` and `move`, each stopping the command before anything is written: usage and data errors (unknown gate, item, type or priority) exit 1; then skip warnings exit 3 unless `--ack-skip` was passed; then missing inputs exit 5, all listed together.
 
 An item name that equals one item exactly, ignoring case, selects that item even when it is also part of other items' names.
 
@@ -338,7 +338,7 @@ A Board cell holds `<repo>#<number>`, or `<owner>/<repo>#<number>` when the repo
 - **`board-push "<item>"`** sets the board's Gate, Priority and Next Action from the agenda, posts a comment saying the board was brought in line, and closes or reopens the issue as its gate requires.
 - **`board-create "<item>" --charter "..." [--type] [--repo]`** creates the issue for an item at Discuss through Maintain that has none. It refuses at Explore.
 - **On a move of a linked item:** set the Gate field; post a comment of the form "Gate: <from> -> <to>, at the user's instruction." followed by the note if there is one; set Next Action and Priority if they were given.
-- **Creating an issue:** the title is the item's name and the body is the charter. Create it in the configured repository (or `--repo`), add it to the project, write the Board cell, then set Gate, Type (the default type unless `--type` names another type from the user's list; any other value is an error before anything is written), Priority and Next Action, and post a comment saying at which gate it was created.
+- **Creating an issue:** the title is the item's name and the body is the charter. If the issue is made but adding it to the board fails, exit 6, give the new issue's address, and say to add it to the board on GitHub and then run `board-link`; do not make a second issue. Create it in the configured repository (or `--repo`), add it to the project, write the Board cell, then set Gate, Type (the default type unless `--type` names another type from the user's list; any other value is an error before anything is written), Priority and Next Action, and post a comment saying at which gate it was created.
 - **Closing and reopening:** moving to Retire closes the issue as completed. Moving to Close closes it as completed if the item's history shows it reached Execute, and as not planned otherwise. Moving from Retire or Close to any other gate reopens it. Park and Maintain leave it open.
 
 ## gate_hook.py
@@ -367,7 +367,7 @@ The session lock and the settings file are found under the home folder, taken fr
 
 Run these against a throwaway project and a throwaway vault in a temporary folder, with `GATE_CONFIG` pointing at a temporary settings file so nothing of the user's is touched. Do not use the user's real board; test board operations with a stand-in for the `gh` call inside your test, never by calling GitHub. Fix and re-run until all pass, then delete the temporary folder.
 
-1. `init` before any vault is chosen exits 1 and creates nothing. After `setup --vault`, `init` creates the three root files, the record, the index, the ledger and `Configuration.md`.
+1. `init` before any vault is chosen exits 1 and creates nothing. `setup --vault` creates the vault folder and `Configuration.md`; `init` then creates the three root files, the record, the index and the ledger.
 2. `add` opens an item at Explore. Moving it to Discuss with no priority exits 5 and changes nothing; with a priority it succeeds and the agenda gains a Priority column.
 3. Moving from Discuss to Execute exits 3 with "Skips Plan" and changes nothing; with `--ack-skip` it succeeds and the record note ends `warned: Skips Plan`.
 4. Moving an item that never reached Execute to Maintain warns "Skips Execute". Moving one from Execute to Maintain while `PLAN.md` has an unchecked checkbox warns "Execute may be unfinished".
