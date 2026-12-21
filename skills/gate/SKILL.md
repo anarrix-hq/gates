@@ -1,6 +1,6 @@
 ---
 name: gate
-description: Run a gate discipline for the user's projects - every agenda item sits at one gate (Explore, Discuss, Capture, Plan, Execute, Maintain, with Park, Retire/Archive and Close reachable from anywhere) and the gate says what work is in bounds. Use whenever the user types /gate, moves, skips, parks, retires, archives, closes or reopens an agenda item, asks what gate something is at or what a gate allows, opens a new item, or locks a session to a gate. Also use at the start of work in any project that has an AGENDA.md, before touching its files, and whenever an item's priority, next step, log entry or board issue comes up. Every gate change goes through this skill's script so the agenda, the gate record, the vault and the board never disagree.
+description: Run a gate discipline for the user's projects - every agenda item sits at one gate (Explore, Discuss, Capture, Plan, Execute, Maintain, with Park, Retire/Archive and Close reachable from anywhere) and the gate says what work is in bounds. Use whenever the user types /gates or /gate, moves, skips, parks, retires, archives, closes or reopens an agenda item, asks what gate something is at or what a gate allows, opens a new item, or locks a session to a gate. Also use at the start of work in any project that has an AGENDA.md, before touching its files, and whenever an item's priority, next step, log entry or board issue comes up. Every gate change goes through this skill's script so the agenda, the gate record, the vault and the board never disagree.
 ---
 
 # Gates
@@ -105,7 +105,7 @@ The files this skill keeps: `AGENDA.md` at the project root is the source of tru
 
 ## Locking a session to a gate
 
-`/gate lock <gate>` holds this session inside one gate's bounds whatever the items say; `/gate unlock` releases it. This is a session lock and has nothing to do with locking a decision, which is the `lock` skill. Use the Write tool to put `{"gate": "<Gate>"}` (or `{"gate": null}` to unlock) in the session-lock file. The session-start note gives that file's path; without it, the path is `~/.claude/state/gate/${CLAUDE_SESSION_ID}.json`. While locked, work within that gate even where an item sits further along.
+`/gates:gate lock <gate>` holds this session inside one gate's bounds whatever the items say; `/gates:gate unlock` releases it. This is a session lock and has nothing to do with locking a decision, which is the `lock` skill. Use the Write tool to put `{"gate": "<Gate>"}` (or `{"gate": null}` to unlock) in the session-lock file. The session-start note gives that file's path; without it, the path is `~/.claude/state/gate/${CLAUDE_SESSION_ID}.json`. While locked, work within that gate even where an item sits further along.
 
 ## Asking the user
 

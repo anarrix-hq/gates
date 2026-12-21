@@ -1,6 +1,6 @@
 ---
 name: lock
-description: Record a decision the user has made in the project's DECISIONS.md ledger, either as SETTLED (decided and in force, open to argument again on new evidence) or LOCKED (closed for good, no further argument). Use whenever the user types /lock, says a decision is final, closed or locked, or asks to record a decision. Also offer it when the user clearly closes a decision in conversation ("we're going with X") so it does not live only in chat history. Not for holding a session to a gate, which is /gate lock.
+description: Record a decision the user has made in the project's DECISIONS.md ledger, either as SETTLED (decided and in force, open to argument again on new evidence) or LOCKED (closed for good, no further argument). Use whenever the user types /gates:lock or /lock, says a decision is final, closed or locked, or asks to record a decision. Also offer it when the user clearly closes a decision in conversation ("we're going with X") so it does not live only in chat history. Not for holding a session to a gate, which is /gates:gate lock.
 ---
 
 # Record a decision
@@ -32,7 +32,7 @@ Nothing is written until the user approves the draft entry, so a recorded decisi
    The Scope line is what stops a decision from silently swallowing neighboring open questions. Write it with care.
 3. **Wait for their approval of the wording.** They may edit it, narrow the scope, or change the tier. Apply their edits exactly.
 4. **Write it** to the matching section of `DECISIONS.md`. If the file is missing, create it from the template below. If the decision was listed under Pending, remove it from there in the same edit.
-5. **Confirm** in one line: tier, title, and a link to the file. If the gate plugin's vault is in use, refresh the project index with `python ~/.claude/gate/gate.py sync`.
+5. **Confirm** in one line: tier, title, and a link to the file. If the gates plugin's vault is in use, refresh the project index with `python ~/.claude/gate/gate.py sync`.
 
 ## Template for a new DECISIONS.md
 

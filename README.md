@@ -1,4 +1,6 @@
-# gate
+# gates
+
+> The edition with no shipped program: Claude writes its two small tools on your machine at setup. The edition that ships its tools as scripts is [gate](https://github.com/anarrix-hq/gate). They do the same job; install one.
 
 A gate discipline for work you do with Claude Code. Every item you track sits at exactly one gate, and the gate says what kind of work is in bounds for it right now. An idea can be talked over without quietly turning into a build, and a build stays inside the plan you approved.
 
@@ -42,6 +44,7 @@ And three hooks: a note of each item's gate at session start; a prompt before a 
 ## Requirements
 
 - Python 3.8 or later, as `python3` or `python`. Standard library only.
+- On Windows, Git for Windows (Git Bash), which the hooks run in. Setup checks for it and walks you through installing it if it is missing.
 - A Claude model capable of writing and testing roughly 1,500 lines of Python at setup. See "No shipped code" below.
 - On Windows, Git Bash or PowerShell 7, for the hooks.
 - Optional, for the board: the [GitHub CLI](https://cli.github.com) (`gh`), signed in, with the `project` permission.
@@ -67,7 +70,7 @@ Everything stays in your own files and, if you use the board, your own GitHub ac
 From a marketplace that lists it:
 
 ```
-/plugin install gate --marketplace anarrix-hq/gate
+/plugin install gates --marketplace anarrix-hq/gates
 ```
 
 To try it from a local copy: `claude --plugin-dir <path to this folder>`.

@@ -1,6 +1,6 @@
 ---
 name: project-review
-description: Give the user a summary of everything they are tracking - every item across all their gated projects, grouped by gate, with what needs their attention. Use whenever the user types /project-review, asks what is on the board, what they are working on, where things stand, what is in progress, what is waiting or stuck, what needs them, or wants a status, overview, rundown or weekly review of their projects. Also use at the start of a planning conversation when they ask what to pick up next. Read-only - it reports and changes nothing.
+description: Give the user a summary of everything they are tracking - every item across all their gated projects, grouped by gate, with what needs their attention. Use whenever the user types /gates:project-review or /project-review, asks what is on the board, what they are working on, where things stand, what is in progress, what is waiting or stuck, what needs them, or wants a status, overview, rundown or weekly review of their projects. Also use at the start of a planning conversation when they ask what to pick up next. Read-only - it reports and changes nothing.
 ---
 
 # Project review

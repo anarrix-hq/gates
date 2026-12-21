@@ -1,11 +1,11 @@
 {
-  "name": "anarrix",
+  "name": "anarrix-gates",
   "owner": {
     "name": "Anarrix"
   },
   "plugins": [
     {
-      "name": "gate",
+      "name": "gates",
       "source": "./",
       "description": "A gate discipline for your projects, tracked in markdown with an optional GitHub project board."
     }

@@ -1,6 +1,6 @@
 ---
 name: setup
-description: First-run setup for the gate plugin, and later changes to it, including writing the gate tools on the user's machine. Use when the user asks to set up gates, get started, make or connect a GitHub project board, choose or move the vault folder, change their item types, or check whether setup is complete. Also use when the session-start note says gate setup is incomplete, or a gate command reports that no vault folder has been chosen or that the board cannot be read. Checks for Python and the GitHub CLI, then walks the user through each step.
+description: First-run setup for the gates plugin, and later changes to it, including writing the gate tools on the user's machine. Use when the user asks to set up gates, get started, make or connect a GitHub project board, choose or move the vault folder, change their item types, or check whether setup is complete. Also use when the session-start note says gate setup is incomplete, or a gate command reports that no vault folder has been chosen or that the board cannot be read. Checks for Python and the GitHub CLI, then walks the user through each step.
 ---
 
 # Setting up gates
@@ -26,6 +26,17 @@ Rebuilding later replaces both files. Before replacing, copy the old ones beside
 ## 1. See where things stand
 
 Run `setup-check`. It only reads. Each line is `ok`, `optional`, `TODO` or `FIX`. Tell the user in plain words what is ready and what is not, then work through the rest of this page for whatever is not.
+
+## Git Bash, on Windows only
+
+The plugin's hooks are what ask the user before a file changes ahead of its gate. On Windows they run in Git Bash. `setup-check` says whether it is installed. If it is not:
+
+1. Tell the user what is missing and what it means: until Git Bash is installed the hooks do not run, so nothing stops an out-of-bounds edit. Everything else works.
+2. Say what installing it does: it adds Git for Windows, a free program of about 300 MB that includes Git Bash. Ask for their yes.
+3. On their yes, give them this to run, since an installer may ask for administrator approval that only they can give: `winget install Git.Git`. If `winget` is not available, they download the installer from https://git-scm.com/download/win and accept its defaults.
+4. They restart Claude Code. Run `setup-check` again and confirm Git Bash is found.
+
+If they decline, carry on with setup and tell them once that the hooks are off until it is installed. macOS and Linux need nothing here.
 
 ## 2. Choose the vault folder
 

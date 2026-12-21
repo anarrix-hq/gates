@@ -1,6 +1,6 @@
 ---
 name: lock-review
-description: Present the project's whole DECISIONS.md ledger for the user to audit - every locked, settled and pending decision in compact tables, with flags for stale or contradicted entries. Use whenever the user types /lock-review, asks what has been decided, wants to review or audit decisions, or asks which decisions are still open. Also propose it when a session is about to make a major change of direction, so the user sees the standing decisions before they are touched.
+description: Present the project's whole DECISIONS.md ledger for the user to audit - every locked, settled and pending decision in compact tables, with flags for stale or contradicted entries. Use whenever the user types /gates:lock or /lock-review, asks what has been decided, wants to review or audit decisions, or asks which decisions are still open. Also propose it when a session is about to make a major change of direction, so the user sees the standing decisions before they are touched.
 ---
 
 # Review the decisions ledger
