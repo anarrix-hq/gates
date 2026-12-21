@@ -63,7 +63,9 @@ What this means for you: setup takes longer the first time, the code on your mac
 
 ## Privacy
 
-Everything stays in your own files and, if you use the board, your own GitHub account. Issues are as public or private as the repository you choose for them. The plugin sends nothing anywhere else.
+Everything stays in your own files and, if you use the board, your own GitHub account. Issues are as public or private as the repository you choose for them. The plugin sends nothing anywhere else, and nothing to Anarrix.
+
+Anarrix's [privacy policy](https://anarrix.com/privacy/) and [terms of use](https://anarrix.com/terms/) cover the software it publishes.
 
 ## Install
 
